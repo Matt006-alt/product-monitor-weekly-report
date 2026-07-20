@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品监控周报 v7.3.11 · 2026-07-20</title>
+<style>
+:root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #eef2f7;
+    --line: #e1e7ef;
+    --line-strong: #c9d3df;
+    --ink: #111827;
+    --ink-2: #344054;
+    --ink-3: #667085;
+    --muted: #98a2b3;
+    --blue: #2563eb;
+    --blue-2: #eaf1ff;
+    --active: #1d4ed8;
+    --red: #d92d20;
+    --red-2: #fee4e2;
+    --green: #168a4a;
+    --green-2: #dcfce7;
+    --amber: #b54708;
+    --amber-2: #fff3d6;
+    --purple: #7c3aed;
+    --purple-2: #f3e8ff;
+    --asset: #2563eb;
+    --private: #0f766e;
+    --futures: #a16207;
+    --slate: #64748b;
+    --slate-2: #e8edf3;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 10px 28px rgba(16, 24, 40, .07);
+    --radius: 8px;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html.dark, [data-theme="dark"] {
+    --bg: #0b1020;
+    --surface: #111827;
+    --surface-2: #172033;
+    --surface-3: #233044;
+    --line: #253247;
+    --line-strong: #334155;
+    --ink: #f8fafc;
+    --ink-2: #d0d5dd;
+    --ink-3: #98a2b3;
+    --muted: #667085;
+    --blue: #7da2ff;
+    --blue-2: #172554;
+    --active: #7da2ff;
+    --red: #fb7185;
+    --red-2: #40191d;
+    --green: #75e0a7;
+    --green-2: #103820;
+    --amber: #fdb022;
+    --amber-2: #3c2b10;
+    --purple: #c4b5fd;
+    --purple-2: #31244b;
+    --asset: #7da2ff;
+    --private: #5eead4;
+    --futures: #facc15;
+    --slate: #94a3b8;
+    --slate-2: #263244;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(180deg, #ffffff 0, rgba(255,255,255,0) 260px), var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  html.dark body, [data-theme="dark"] body {
+    background: linear-gradient(180deg, rgba(37, 99, 235, .13), rgba(37, 99, 235, 0) 260px), var(--bg);
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: var(--surface-3); color: var(--ink-2); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 40px 96px; }
+  @media (max-width: 900px) { main { min-width: 1120px; padding: 24px 32px 80px; } }
+
+  .hd { position: relative; }
+  .hd .title { font-size: 25px; font-weight: 760; margin: 0; letter-spacing: 0; }
+  .hd .subtitle { color: var(--ink-3); font-size: 12.5px; margin-top: 5px; }
+  .theme-btn {
+    float: right; margin-top: -2px; height: 34px;
+    padding: 0 12px; border: 1px solid var(--line); border-radius: 7px;
+    background: var(--surface); color: var(--ink-2); cursor: pointer; font-size: 12px;
+  }
+  .theme-btn:hover { border-color: var(--line-strong); }
+
+  .verdict {
+    margin-top: 20px; padding: 18px 20px 16px;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 90%, var(--blue-2)), var(--surface));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .verdict .v-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 15px; font-weight: 720; }
+  .verdict .v-tone { padding: 3px 9px; border-radius: 999px; font-size: 12px; background: var(--slate-2); color: var(--slate); font-weight: 650; }
+  .verdict ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; line-height: 1.75; }
+  .verdict li::marker { color: var(--blue); }
+  .verdict b { color: var(--ink); }
+
+  .tiles { display: grid; grid-template-columns: .95fr 1.2fr 1.45fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 900px) { .tiles { grid-template-columns: .95fr 1.2fr 1.45fr; } }
+  .tile { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 17px 16px 20px; box-shadow: var(--shadow); overflow: hidden; }
+  .tile::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blue); }
+  .tile:nth-child(2)::before { background: var(--red); }
+  .tile:nth-child(3)::before { background: var(--green); }
+  .tile .label { color: var(--ink-3); font-size: 12px; }
+  .tile .big { font-size: 26px; line-height: 1.1; font-weight: 760; margin-top: 6px; color: var(--ink); letter-spacing: 0; }
+  .tile .big .unit { font-size: 13px; font-weight: 520; color: var(--ink-3); margin-left: 3px; }
+  .tile .sub { font-size: 12px; color: var(--ink-3); margin-top: 7px; }
+  .risk-name { font-size: 14px; font-weight: 720; margin-top: 3px; }
+  .risk-num { font-size: 23px; font-weight: 800; color: var(--red); margin-top: 6px; }
+  .risk-num .pct { font-size: 12px; font-weight: 560; margin-left: 5px; }
+  .risk-sub { color: var(--ink-3); font-size: 12px; margin-top: 6px; }
+  .action-bd { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .action-bd span { font-size: 11px; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); padding: 2px 7px; border-radius: 5px; }
+  .action-bd span.zero { opacity: .46; }
+  .stack { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--surface-3); margin-top: 16px; }
+  .stack .seg { height: 100%; }
+  .stack .seg + .seg { box-shadow: inset 1px 0 rgba(255, 250, 242, .72); }
+  .stack-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 9px; font-size: 11px; color: var(--ink-3); }
+  .stack-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .health { margin-top: 12px; padding: 9px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); display: flex; gap: 14px; flex-wrap: wrap; color: var(--ink-3); font-size: 12px; }
+  .health b { color: var(--ink-2); }
+  .health .warn { color: var(--amber); }
+
+  .nav-sticky { position: sticky; top: 0; z-index: 20; margin: 18px -40px 0; padding: 8px 40px; background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(10px) saturate(1.15); -webkit-backdrop-filter: blur(10px) saturate(1.15); border-bottom: 1px solid var(--line); }
+  @media (max-width: 900px) { .nav-sticky { margin: 18px -32px 0; padding: 8px 32px; } }
+  .filter-row { display: flex; gap: 8px; align-items: center; }
+  .filter-lbl, .apx-pills-lbl { font-size: 11px; color: var(--muted); margin-right: 3px; white-space: nowrap; }
+  .chip, .apx-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; user-select: none; white-space: nowrap; font-weight: 620; transition: border-color .12s, background .12s, color .12s; }
+  .chip { padding: 5px 12px; font-size: 12.5px; }
+  .apx-pill { padding: 4px 9px; font-size: 12px; }
+  .chip:hover, .apx-pill:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+  .chip .n, .apx-pill .n { min-width: 20px; text-align: center; border-radius: 999px; padding: 1px 7px; background: var(--surface-2); color: var(--ink); font-weight: 760; font-size: 11.5px; }
+  .chip.active, .apx-pill.active {
+    background: var(--active);
+    border-color: var(--active);
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(36, 27, 20, .08), inset 0 0 0 1px rgba(255, 255, 255, .12);
+  }
+  .chip.active .n, .apx-pill.active .n {
+    background: rgba(255, 255, 255, .24);
+    color: #fff;
+  }
+  .chip.hot { background: var(--red-2); border-color: transparent; color: var(--red); }
+  .chip.hot.active { background: var(--red); border-color: var(--red); color: white; }
+  .chip.hot .n { background: rgba(255,255,255,.55); color: var(--red); }
+  .chip.hot.active .n { background: rgba(255,255,255,.25); color: white; }
+  .chip.zero, .apx-pill.zero {
+    opacity: 1;
+    background: color-mix(in oklab, var(--surface-2) 78%, var(--surface));
+    border-color: var(--line);
+    color: var(--muted);
+  }
+  .chip.zero .n, .apx-pill.zero .n {
+    background: var(--surface-3);
+    color: var(--ink-3);
+  }
+  .apx-pill.primary:not(.active) { border-color: var(--line); color: var(--ink-2); }
+
+  section { margin-top: 36px; scroll-margin-top: 88px; }
+  section.hidden { display: none; }
+  section > h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-size: 18px; font-weight: 780; letter-spacing: 0; }
+  section > h2 .h2-count { color: var(--ink-3); font-weight: 560; font-size: 13.5px; }
+  section > h2 .h2-tag { margin-left: auto; padding: 3px 10px; border-radius: 5px; background: var(--blue-2); color: var(--blue); font-size: 12px; font-weight: 620; }
+  section > h2 .h2-tag.zero { background: var(--surface-2); color: var(--muted); }
+  .section-why { color: var(--ink-3); font-size: 12.5px; margin: 10px 0 14px; }
+  .section-why summary { cursor: pointer; padding: 2px 0; }
+  .section-why summary:hover { color: var(--ink-2); }
+  .section-why .why-body { padding: 8px 0 3px; line-height: 1.7; }
+  .apx-pills { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin: 10px 0 10px; padding: 6px 8px; background: transparent; border: 1px solid var(--line); border-radius: var(--radius); }
+  .apx-panel { display: none; margin-top: 14px; }
+  .apx-panel.active { display: block; }
+
+  .toolbar { display: flex; gap: 12px 16px; align-items: center; margin: 4px 0 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 190px; max-width: 320px; height: 34px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 13px; }
+  .search:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-2); }
+  .hint { color: var(--muted); font-size: 12px; }
+
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+  table.dt { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 13px; line-height: 1.48; box-shadow: 0 1px 0 rgba(15,23,42,.02); }
+  table.dt th, table.dt td { padding: 10px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; word-break: normal; }
+  table.dt th { position: relative; background: color-mix(in oklab, var(--surface-2) 82%, var(--blue-2)); color: var(--ink-2); font-size: 13.5px; font-weight: 780; white-space: nowrap; cursor: pointer; user-select: none; }
+  table.dt th[data-align="right"] { text-align: right; }
+  table.dt tr:last-child td { border-bottom: none; }
+  table.dt tbody tr:hover { background: color-mix(in oklab, var(--surface-2) 70%, transparent); }
+  table.dt tbody tr.priority { background: color-mix(in oklab, var(--red-2) 18%, var(--surface)); }
+  table.dt tbody tr.priority td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+  table.dt td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 720; }
+  table.dt td.neg { color: var(--red); }
+  table.dt td.pos { color: var(--green); }
+  table.dt td.prod { min-width: 160px; }
+  table.dt td.prod .name { font-weight: 720; color: var(--ink); line-height: 1.35; }
+  table.dt td.prod .strat { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; font-weight: 560; }
+  table.dt th.sort-asc::after { content: ' ↑'; color: var(--blue); }
+  table.dt th.sort-desc::after { content: ' ↓'; color: var(--blue); }
+
+  table.dt td.loss { text-align: right; font-variant-numeric: tabular-nums; }
+  .loss-top { color: var(--red); font-weight: 800; font-size: 16px; line-height: 1.15; }
+  .loss-bot { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin-top: 7px; font-size: 11.5px; color: var(--ink-3); }
+  .mini-bar { width: 62px; height: 4px; background: var(--red-2); border-radius: 999px; overflow: hidden; flex-shrink: 0; }
+  .mini-bar > i { display: block; height: 100%; background: var(--red); border-radius: 999px; }
+  .loss-note { color: var(--ink-3); font-size: 12px; font-weight: 560; }
+  .compo-driver { font-size: 11.5px; margin-bottom: 6px; color: var(--ink-2); line-height: 1.35; }
+  .compo-driver b { color: var(--ink); }
+  .compo-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-3); margin-bottom: 6px; max-width: 170px; }
+  .compo-bar > i { display: block; height: 100%; }
+  .compo-bar .redeem { background: var(--red); }
+  .compo-bar .nav { background: var(--slate); }
+  .compo-legend { display: flex; flex-wrap: wrap; gap: 7px 13px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .compo-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .compo-legend span::before { content: ''; width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+  .compo-legend .r::before { background: var(--red); }
+  .compo-legend .r { color: var(--red); }
+  .compo-legend .s::before { background: var(--slate); }
+  .compo-legend .s { color: var(--slate); }
+  .compo-legend .g::before { background: var(--green); }
+  .compo-legend .g { color: var(--green); }
+  .repair { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .repair-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--surface-3); position: relative; min-width: 44px; max-width: 112px; }
+  .repair-bar > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green); border-radius: 999px; }
+  .repair-bar.new > i { background: var(--red); width: 3px !important; }
+  .repair .rval { color: var(--ink-2); white-space: nowrap; font-weight: 720; }
+  table.dt td.drawdown { text-align: right; font-variant-numeric: tabular-nums; color: var(--red); font-weight: 800; white-space: nowrap; font-size: 15px; }
+
+  #tbl-perf { min-width: 900px; }
+  #tbl-perf col.perf-product { width: 26%; }
+  #tbl-perf col.perf-drawdown { width: 12%; }
+  #tbl-perf col.perf-repair { width: 25%; }
+  #tbl-perf col.perf-week { width: 11%; }
+  #tbl-perf col.perf-action { width: 26%; }
+  #tbl-perf th:nth-child(2), #tbl-perf th:nth-child(4), #tbl-perf td:nth-child(2), #tbl-perf td:nth-child(4) { text-align: right; }
+  #tbl-perf th:nth-child(3), #tbl-perf td:nth-child(3) { text-align: center; }
+  #tbl-perf td:nth-child(3) .repair { justify-content: center; margin: 0 auto; }
+  #tbl-retain { min-width: 980px; }
+  #tbl-retain col.retain-product { width: 25%; }
+  #tbl-retain col.retain-loss { width: 20%; }
+  #tbl-retain col.retain-composition { width: 25%; }
+  #tbl-retain col.retain-action { width: 30%; }
+  #tbl-retain th:nth-child(2), #tbl-retain td:nth-child(2) { text-align: right; }
+  #tbl-retain th:nth-child(3), #tbl-retain td:nth-child(3) { text-align: center; }
+  #tbl-retain td:nth-child(3) .compo-driver { text-align: center; }
+  #tbl-retain td:nth-child(3) .compo-bar { margin-left: auto; margin-right: auto; }
+  #tbl-retain td:nth-child(3) .compo-legend { justify-content: center; }
+  #tbl-apx-a { min-width: 920px; }
+  #tbl-apx-a col.retain-product { width: 25%; }
+  #tbl-apx-a col.retain-loss { width: 20%; }
+  #tbl-apx-a col.retain-composition { width: 25%; }
+  #tbl-apx-a col.retain-action { width: 30%; }
+  #tbl-apx-a th:nth-child(2), #tbl-apx-a td:nth-child(2) { text-align: right; }
+  #tbl-apx-a th:nth-child(3), #tbl-apx-a td:nth-child(3) { text-align: center; }
+  #tbl-apx-a td:nth-child(3) .compo-driver { text-align: center; }
+  #tbl-apx-a td:nth-child(3) .compo-bar { margin-left: auto; margin-right: auto; }
+  #tbl-apx-a td:nth-child(3) .compo-legend { justify-content: center; }
+  table.dt.perf-benchmark { min-width: 900px; }
+  table.dt.perf-benchmark col.bench-product { width: 26%; }
+  table.dt.perf-benchmark col.bench-num { width: 11%; }
+  table.dt.perf-benchmark col.bench-reason { width: 16%; }
+  table.dt.perf-benchmark col.bench-status { width: 23%; }
+  table.dt.perf-benchmark th:nth-child(2), table.dt.perf-benchmark th:nth-child(3), table.dt.perf-benchmark th:nth-child(4), table.dt.perf-benchmark td:nth-child(2), table.dt.perf-benchmark td:nth-child(3), table.dt.perf-benchmark td:nth-child(4) { text-align: right; }
+  table.dt.perf-benchmark th:nth-child(5), table.dt.perf-benchmark td:nth-child(5) { text-align: center; }
+  table.dt.repair-list { min-width: 880px; }
+  table.dt.repair-list col.repair-product { width: 28%; }
+  table.dt.repair-list col.repair-drawdown { width: 14%; }
+  table.dt.repair-list col.repair-progress { width: 40%; }
+  table.dt.repair-list col.repair-status { width: 18%; }
+  table.dt.repair-list th:nth-child(2), table.dt.repair-list td:nth-child(2) { text-align: right; }
+  table.dt.repair-list th:nth-child(3), table.dt.repair-list td:nth-child(3) { text-align: center; }
+  table.dt.repair-list td:nth-child(3) .repair { justify-content: center; margin: 0 auto; }
+  table.dt.repair-list th:nth-child(4), table.dt.repair-list td:nth-child(4) { text-align: center; }
+  table.dt.repair-list .repair { display: inline-flex; width: min(100%, 330px); justify-content: center; }
+  table.dt.repair-list .repair-bar { min-width: 130px; max-width: 210px; }
+  table.dt.warning-list { min-width: 760px; table-layout: fixed; }
+  table.dt.warning-list col.warning-product { width: 36%; }
+  table.dt.warning-list col.warning-type { width: 16%; }
+  table.dt.warning-list col.warning-trigger { width: 48%; }
+  table.dt.warning-list th:nth-child(2), table.dt.warning-list td:nth-child(2) { text-align: center; }
+  #tbl-seat { min-width: 760px; }
+  #tbl-seat col.seat-product { width: 32%; }
+  #tbl-seat col.seat-status { width: 20%; }
+  #tbl-seat col.seat-action { width: 48%; }
+  #tbl-seat th:nth-child(2), #tbl-seat td:nth-child(2) { text-align: center; }
+  table.dt.pair { min-width: 760px; }
+  table.dt.pair col.pair-left { width: 44%; }
+  table.dt.pair col.pair-arrow { width: 8%; }
+  table.dt.pair col.pair-right { width: 48%; }
+  table.dt.pair th, table.dt.pair td { text-align: center; }
+  table.dt.pair td {
+    background: var(--surface) !important;
+    font-weight: 720;
+    vertical-align: middle;
+  }
+  table.dt.pair td.arrow {
+    color: var(--muted);
+    font-weight: 760;
+    text-align: center;
+  }
+  table.dt.pair td.target {
+    color: var(--ink);
+  }
+  #tbl-hot { min-width: 900px; }
+  #tbl-hot col.hot-product { width: 31%; }
+  #tbl-hot col.hot-type { width: 13%; }
+  #tbl-hot col.hot-holding { width: 15%; }
+  #tbl-hot col.hot-flow { width: 15%; }
+  #tbl-hot col.hot-action { width: 26%; }
+  #tbl-hot th:nth-child(2), #tbl-hot td:nth-child(2) { text-align: center; }
+  #tbl-hot th:nth-child(3), #tbl-hot th:nth-child(4), #tbl-hot td:nth-child(3), #tbl-hot td:nth-child(4) { text-align: right; }
+
+  .tag { display: inline-flex; align-items: center; justify-content: center; min-height: 22px; padding: 2px 8px; border-radius: 5px; font-size: 11.5px; white-space: nowrap; line-height: 1.2; }
+  .tag.red { background: var(--red-2); color: var(--red); }
+  .tag.amber { background: var(--amber-2); color: var(--amber); }
+  .tag.violet { background: var(--purple-2); color: var(--purple); }
+  .tag.grey { background: var(--surface-3); color: var(--ink-3); }
+  .tag.green { background: var(--green-2); color: var(--green); }
+  .tag.slate { background: var(--slate-2); color: var(--slate); }
+  #tbl-perf td:nth-child(3),
+  #tbl-perf td:nth-child(4),
+  #tbl-perf td:nth-child(5),
+  table.dt.perf-benchmark td:nth-child(2),
+  table.dt.perf-benchmark td:nth-child(3),
+  table.dt.perf-benchmark td:nth-child(4),
+  table.dt.perf-benchmark td:nth-child(5),
+  table.dt.perf-benchmark td:nth-child(6),
+  table.dt.repair-list td:nth-child(2),
+  table.dt.repair-list td:nth-child(3),
+  table.dt.repair-list td:nth-child(4) {
+    font-weight: 720;
+  }
+  .empty { padding: 14px 18px; text-align: center; color: var(--muted); font-size: 12.5px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+  .soft-note { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 10px; padding: 4px 8px; border-radius: 5px; background: var(--amber-2); color: var(--amber); font-size: 11.5px; line-height: 1.5; }
+  .soft-note code { background: rgba(255,255,255,.45); color: inherit; font-size: 11px; }
+  .apx { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .apx > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; gap: 10px; background: var(--surface); border-left: 3px solid var(--blue); }
+  .apx.zero > summary { border-left-color: var(--muted); }
+  .apx > summary::-webkit-details-marker { display: none; }
+  .apx > summary::before { content: '›'; color: var(--ink-3); font-size: 16px; transition: transform .15s; display: inline-block; }
+  .apx[open] > summary::before { transform: rotate(90deg); }
+  .apx > summary:hover { background: var(--surface-2); }
+  .apx .apx-label { font-size: 12px; color: var(--blue); font-weight: 700; }
+  .apx.zero .apx-label { color: var(--muted); }
+  .apx .apx-title { font-size: 14px; font-weight: 700; }
+  .apx .apx-count, .apx .apx-note { color: var(--ink-3); font-size: 12px; }
+  .apx .apx-note { margin-left: auto; color: var(--amber); }
+  .apx .apx-body { padding: 14px 16px 16px; border-top: 1px solid var(--line); }
+  .subblock { margin-top: 12px; }
+  .subblock > summary { list-style: none; cursor: pointer; padding: 8px 0; color: var(--ink-2); font-size: 13px; font-weight: 700; }
+  .subblock > summary::-webkit-details-marker { display: none; }
+  .subblock > summary::before { content: '▸'; margin-right: 6px; color: var(--ink-3); font-size: 11px; display: inline-block; transition: transform .15s; }
+  .subblock[open] > summary::before { transform: rotate(90deg); }
+  .listbox { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 15px; font-size: 13px; color: var(--ink-2); line-height: 1.8; }
+  .listbox b { color: var(--ink); }
+  .data-foot { margin-top: 32px; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 12px; color: var(--ink-3); line-height: 1.7; scroll-margin-top: 90px; overflow: hidden; }
+  .data-foot > details > summary { cursor: pointer; list-style: none; padding: 12px 18px; color: var(--ink-2); font-weight: 720; background: var(--surface-2); }
+  .data-foot > details > summary::-webkit-details-marker { display: none; }
+  .data-foot .data-body { padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+  .data-foot h3 { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+  .data-foot ul { margin: 4px 0 10px; padding-left: 18px; }
+  .data-foot details.laggy summary { cursor: pointer; color: var(--ink-2); font-size: 12.5px; padding: 4px 0; }
+  .data-foot details.laggy summary:hover { color: var(--blue); }
+  .data-foot .lag-list { margin-top: 6px; color: var(--ink-3); font-size: 12px; line-height: 1.75; }
+  #backtotop { position: fixed; right: 24px; bottom: 24px; z-index: 30; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--surface); border: none; cursor: pointer; font-size: 20px; line-height: 1; box-shadow: 0 6px 18px rgba(15,23,42,.22); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .15s, transform .15s; display: flex; align-items: center; justify-content: center; }
+  #backtotop.show { opacity: .9; pointer-events: auto; transform: translateY(0); }
+  #backtotop:hover { opacity: 1; }
+  @media (max-width: 900px) {
+    body { overflow-x: auto; }
+    .filter-row { flex-wrap: nowrap; }
+  }
+  .subsection { margin-top: 22px; }
+  .subsection h3 { margin: 0 0 10px; font-size: 16px; color: var(--ink-2); }
+  .neg { color: var(--red); }
+  .pos { color: var(--green); }
+  .verdict .key { font-weight: 760; color: var(--ink); }
+  .verdict .key .neg, .verdict .key.neg { color: var(--red); font-weight: 780; }
+  #tbl-perf td.metric-drawdown {
+    font-size: 16.5px;
+    font-weight: 840;
+    letter-spacing: 0;
+  }
+  #tbl-perf col.perf-manager-col { width: 11%; }
+  #tbl-perf col.perf-product { width: 35%; }
+  #tbl-perf col.perf-drawdown { width: 12%; }
+  #tbl-perf col.perf-repair { width: 30%; }
+  #tbl-perf col.perf-week { width: 12%; }
+  #tbl-perf td.perf-manager {
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 760;
+    color: var(--ink);
+    background: #f4f7fb;
+    border-right: 1px solid var(--line);
+  }
+  #tbl-perf td.prod {
+    vertical-align: middle;
+    text-align: center;
+  }
+  #tbl-perf td.prod .name,
+  #tbl-perf td.prod .strat { text-align: center; }
+  #tbl-perf thead th:nth-child(1),
+  #tbl-perf thead th:nth-child(2),
+  #tbl-perf thead th:nth-child(4) { text-align: center; }
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  .nav-shell {
+    margin: 18px calc(50% - 50vw) 0;
+  }
+  .nav-sticky {
+    position: relative;
+    z-index: 80;
+    margin: 0;
+    padding: 8px max(16px, calc((100vw - 1280px) / 2 + 40px));
+    overflow-x: auto;
+    overflow-y: visible;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, .04);
+    scrollbar-width: none;
+  }
+  .nav-sticky::-webkit-scrollbar { display: none; }
+  .nav-sticky.is-pinned {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, .08), 0 1px 0 var(--line);
+  }
+  .filter-row { flex-wrap: nowrap !important; min-width: max-content; overflow: visible; }
+  .chip { flex: 0 0 auto; max-width: none; }
+  .chip.hot { background: var(--red-2); border-color: var(--red-2); color: var(--red); }
+  .chip.hot.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .action-bd span.hot { background: var(--red-2); border-color: var(--red-2); color: var(--red); }
+  .tbl-wrap { max-width: 100%; overflow-x: auto; }
+  .apx-panel h3 { margin: 0 0 10px; font-size: 16px; color: var(--ink-2); }
+  .apx-pills {
+    position: sticky;
+    top: calc(var(--nav-h, 52px) + 1px);
+    z-index: 45;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: visible;
+    scrollbar-width: none;
+    background: color-mix(in oklab, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px) saturate(1.1);
+    -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  }
+  .apx-pills::-webkit-scrollbar { display: none; }
+  .apx-pill { flex: 0 0 auto; }
+  .toolbar { position: relative; }
+  .search-status { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  table.dt th[data-sort] { cursor: pointer; }
+  table.dt th[data-sort]::after { content: "↕"; margin-left: 5px; color: var(--muted); font-size: 11px; }
+  table.dt th.sort-asc::after { content: "↑"; color: var(--blue); }
+  table.dt th.sort-desc::after { content: "↓"; color: var(--blue); }
+  @media (max-width: 900px) {
+    main { padding-left: 16px; padding-right: 16px; }
+    .nav-shell { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+    .nav-sticky { padding-left: 16px; padding-right: 16px; }
+    section { scroll-margin-top: calc(var(--nav-h, 52px) + 72px); }
+    .apx-pills { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; border-left: 0; border-right: 0; border-radius: 0; }
+    .toolbar input.search { width: min(100%, 360px); }
+  }
+</style>
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('wr-theme');
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.classList.add('dark');
+  } catch(e) {}
+})();
+</script>
+</head>
+<body>
+<main id="top">
+  
+<div class="hd">
+  <button class="theme-btn" id="themeBtn">🌓 主题</button>
+  <h1 class="title">产品监控周报 · 2026-07-20</h1>
+  <div class="subtitle">执行规则：01_规则文档/产品监控规则.md（v7.3.11）</div>
+
+  
+  <div class="verdict">
+    <div class="v-head">
+      本周基调 <span class="v-tone">偏防守 · 先止流失，再要解释</span>
+    </div>
+    <ul>
+      <li><b>工作重心：</b>本周第一屏 <span class="key">42 项</span>，先处理 <span class="key">业绩解释 28 项</span> 和 <span class="key">留客 5 项</span>；业绩解释较上周新增 9、恶化 14，留客较上周变化未返回。</li>
+      <li><b>最大风险：</b><span class="key">东方财富证券昇财5系列（3只）</span> 近14天缩水 <span class="key"><span class="neg">-0.22</span> 亿</span>，先核客户赎回原因、当前仓位和修复路径。</li>
+      <li><b>经营动作：</b>爆品临界 3 项盯 1 亿线，谈席位 6 项处理新满席和稀缺承接。</li>
+      <li><b>数据边界：</b>净值覆盖 A 级 182/203 · B/C 级 70/70；同窗口保有可比 <span class="key">223/273</span>、席位返回 <span class="key">206/273</span>，缺失产品不拿其他口径顶替。</li>
+    </ul>
+  </div>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="label">本周动作</div>
+      <div class="big">42<span class="unit">项</span></div>
+      <div class="sub">按优先级分布</div>
+      <div class="action-bd"><span class="hot"><b>28</b> 业绩解释</span><span><b>6</b> 谈席位</span><span><b>5</b> 留客</span><span><b>3</b> 爆品临界</span><span class="zero"><b>0</b> 事件</span><span class="zero"><b>0</b> 核异动</span></div>
+    </div>
+    <div class="tile">
+      <div class="label">最大风险 · 近14天最大流失系列</div>
+      <div class="risk-name">东方财富证券昇财5系列（3只）</div>
+      <div class="risk-num"><span class="neg">-0.22</span> 亿</div>
+      <div class="risk-sub">近14天最大流失 · 需优先核实赎回原因</div>
+    </div>
+    <div class="tile">
+      <div class="label">总保有</div>
+      <div class="big">119.55<span class="unit">亿元</span></div>
+      <div class="stack"><div class="seg" style="width:87.8%; background:var(--asset)" title="资管 104.93亿"></div><div class="seg" style="width:9.6%; background:var(--private)" title="私募 11.46亿"></div><div class="seg" style="width:2.6%; background:var(--futures)" title="期货 3.16亿"></div></div>
+      <div class="stack-legend"><span><i class="swatch" style="background:var(--asset)"></i>资管 104.93</span><span><i class="swatch" style="background:var(--private)"></i>私募 11.46</span><span><i class="swatch" style="background:var(--futures)"></i>期货 3.16</span></div>
+    </div>
+  </div>
+
+  <div class="health">
+    <span><b>覆盖</b> A 级 182/203 · B/C 级 70/70</span>
+    <span class="warn"><b>净值滞后</b> 1 只未参与</span>
+    <span class="warn"><b>同窗口保有可比</b> 223/273</span>
+    <span class="warn"><b>席位返回</b> 206/273</span>
+    <span><b>降级</b> 本次不更新去重/候补提醒/席位快照</span>
+  </div>
+</div>
+
+  <div class="nav-shell">
+    <div class="nav-sticky">
+      <div class="filter-row">
+        <span class="filter-lbl">切换</span>
+        <a class="chip active" data-filter="all" href="#">全部</a>
+        <a class="chip hot" data-filter="perf" href="#perf">业绩解释 <span class="n">28</span></a><a class="chip" data-filter="seat" href="#seat">谈席位 <span class="n">6</span></a><a class="chip" data-filter="retain" href="#retain">留客 <span class="n">5</span></a><a class="chip" data-filter="hot" href="#hot">爆品临界 <span class="n">3</span></a><a class="chip zero" data-filter="event" href="#event">事件 <span class="n">0</span></a><a class="chip zero" data-filter="anomaly" href="#anomaly">核异动 <span class="n">0</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section id="perf" data-topic="perf"><h2>业绩解释 <span class="h2-count">28 项 · 要管理人给说法</span><span class="h2-tag ">业绩解释</span></h2><div class="apx-pills"><span class="apx-pills-lbl">切换</span><span class="apx-pill primary active" data-panel="perf-main">本周要说法 <span class="n">28</span></span><span class="apx-pill " data-panel="perf-apx-3">修复中 · 基本修复 <span class="n">4</span></span><span class="apx-pill " data-panel="perf-apx-2">新跌 · 短期未修复 <span class="n">4</span></span><span class="apx-pill zero" data-panel="perf-apx-4">B/C 级严重预警 <span class="n">0</span></span><span class="apx-pill zero" data-panel="perf-apx-5">修复时间过长 <span class="n">0</span></span><span class="apx-pill zero" data-panel="perf-apx-6">净值滞后 <span class="n">0</span></span><span class="apx-pill zero" data-panel="perf-apx-1">跑输对标 <span class="n">0</span></span></div><div class="apx-panel active" id="perf-main"><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">为什么进来：这些产品已经不是普通波动，需要管理人解释业绩或回撤来源。按管理人分组，同组内按产品名称排序；每只产品独立保留回撤、修复/入选依据和本周涨跌。</div></details><div class="toolbar">
+    <input class="search" placeholder="搜索产品或策略..." data-target="#tbl-perf">
+  </div>
+  <div class="tbl-wrap">
+  <table class="dt grouped-sort" id="tbl-perf">
+    <colgroup><col class="perf-manager-col"><col class="perf-product"><col class="perf-drawdown"><col class="perf-repair"><col class="perf-week"></colgroup>
+    <thead><tr>
+      <th data-sort="text" data-group-sort="text">管理人</th>
+      <th data-sort="text" data-group-sort="text">产品 / 策略</th>
+      <th data-sort="num" data-group-sort="num" data-align="right">完整回撤</th>
+      <th data-sort="num" data-group-sort="num">修复 / 入选依据</th>
+      <th data-sort="num" data-group-sort="num" data-align="right">本周涨跌</th>
+    </tr></thead>
+    <tbody><tr>
+        <td class="perf-manager" rowspan="1">万家基金</td>
+        <td class="prod"><div class="name">万家基金新质申跃1号FOF</div><div class="strat">新质生产力</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-12.4%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:16.9%"></i></div><span class="rval">修复 16.9% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-2.5%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="4">东方财富证券</td>
+        <td class="prod"><div class="name">东方财富证券中证A500精选2号FOF</div><div class="strat">指数增强</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-8.9%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-5.3%</span></td>
+      </tr><tr>
+        
+        <td class="prod"><div class="name">东方财富证券双享FOF</div><div class="strat">高波多策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-16.5%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-7.7%</span></td>
+      </tr><tr>
+        
+        <td class="prod"><div class="name">东方财富证券增财黄金1号</div><div class="strat">黄金增强</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-14.4%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:6.8%"></i></div><span class="rval">修复 6.8% · 20 天</span></div></td>
+        <td class="num neg"><span class="neg">-1.8%</span></td>
+      </tr><tr>
+        
+        <td class="prod"><div class="name">东方财富证券宏观对冲1号</div><div class="strat">高波多策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-10.2%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:1.9%"></i></div><span class="rval">修复 1.9% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-1.4%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="2">东证融汇</td>
+        <td class="prod"><div class="name">东证融汇汇选系列（4只）</div><div class="strat">量化选股</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-14.3%</span></td>
+        <td>近30天跑输同类 7.3 pp</td>
+        <td class="num neg"><span class="neg">-9.0%</span></td>
+      </tr><tr>
+        
+        <td class="prod"><div class="name">东证融汇汇选红利1号</div><div class="strat">量化选股</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-9.1%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td class="num neg"><span class="neg">-4.9%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">兴证全球基金</td>
+        <td class="prod"><div class="name">兴全睿众系列（4只）</div><div class="strat">股票策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-18.1%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td class="num neg"><span class="neg">-8.7%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">创金合信基金</td>
+        <td class="prod"><div class="name">创金合信清源1号</div><div class="strat">股票策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-13.7%</span></td>
+        <td>近30天跑输同类 7.1 pp</td>
+        <td class="num neg"><span class="neg">-6.1%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">利位</td>
+        <td class="prod"><div class="name">利位星熠1号</div><div class="strat">股票多头</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-20.7%</span></td>
+        <td>近30天跑输同类 7.3 pp</td>
+        <td class="num neg"><span class="neg">-14.1%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">华夏资本</td>
+        <td class="prod"><div class="name">华夏资本-意享指数增强FOF1号</div><div class="strat">私募指增</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-8.5%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:20.7%"></i></div><span class="rval">修复 20.7% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-0.4%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">华泰保兴基金</td>
+        <td class="prod"><div class="name">华泰保兴基金年年丰2号</div><div class="strat">股票策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-11.9%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td class="num neg"><span class="neg">-10.3%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">国泰海通资管</td>
+        <td class="prod"><div class="name">海通远见1号FOF</div><div class="strat">股票多头</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-9.8%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-7.4%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">国金基金</td>
+        <td class="prod"><div class="name">国金基金-新智能28号</div><div class="strat">量化对冲</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-10.8%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td class="num neg"><span class="neg">-4.4%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">图灵</td>
+        <td class="prod"><div class="name">图灵优优500择时指数增强2号C</div><div class="strat">指数增强</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-11.7%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:18.3%"></i></div><span class="rval">修复 18.3% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-4.2%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">均成</td>
+        <td class="prod"><div class="name">均成CTA增强5号</div><div class="strat">量化CTA</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-17.8%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:17.9%"></i></div><span class="rval">修复 17.9% · 10 天</span></div></td>
+        <td class="num">2.5%</td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">平安基金</td>
+        <td class="prod"><div class="name">平安基金民稳1号</div><div class="strat">股票策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-25.6%</span></td>
+        <td>近30天跑输 中证500 7.1 pp</td>
+        <td class="num neg"><span class="neg">-12.6%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">招商财富</td>
+        <td class="prod"><div class="name">招商财富-多元挂钩-新利虹利1号</div><div class="strat">指数增强</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-14.0%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td class="num neg"><span class="neg">-10.4%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="2">方正证券</td>
+        <td class="prod"><div class="name">方正证券中证500指数量化增强</div><div class="strat">量化投资</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-16.2%</span></td>
+        <td>近30天跑输同类 6.0 pp</td>
+        <td class="num neg"><span class="neg">-11.9%</span></td>
+      </tr><tr>
+        
+        <td class="prod"><div class="name">方正证券小巨人精选1号</div><div class="strat">股票策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-20.4%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td class="num neg"><span class="neg">-9.2%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">汇百川基金</td>
+        <td class="prod"><div class="name">汇百川龙源1号</div><div class="strat">主动多头</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-13.6%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 4 天</span></div></td>
+        <td class="num neg"><span class="neg">-5.8%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">湘财证券</td>
+        <td class="prod"><div class="name">湘财证券启泰系列（2只）</div><div class="strat">量化择时</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-8.7%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:1.1%"></i></div><span class="rval">修复 1.1% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-0.7%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">蒙玺</td>
+        <td class="prod"><div class="name">蒙玺中证1000指数量化5号1期</div><div class="strat">中证1000指增</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-11.3%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 5 天</span></div></td>
+        <td class="num neg"><span class="neg">-11.3%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">诺安基金</td>
+        <td class="prod"><div class="name">诺安多策略微盘1号</div><div class="strat">掘金小微盘</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-25.9%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:1.7%"></i></div><span class="rval">修复 1.7% · 7 天</span></div></td>
+        <td class="num neg"><span class="neg">-2.9%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">财达证券</td>
+        <td class="prod"><div class="name">财达证券景明1号</div><div class="strat">科技成长</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-14.1%</span></td>
+        <td>近30天跑输同类 9.1 pp</td>
+        <td class="num neg"><span class="neg">-4.2%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="2">财通证券资管</td>
+        <td class="prod"><div class="name">财臻1号</div><div class="strat">新质生产力</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-14.5%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 5 天</span></div></td>
+        <td class="num neg"><span class="neg">-3.6%</span></td>
+      </tr><tr>
+        
+        <td class="prod"><div class="name">财通证券资管聚鑫多策略系列（2只）</div><div class="strat">量化多策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-20.2%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td class="num neg"><span class="neg">-8.2%</span></td>
+      </tr><tr>
+        <td class="perf-manager" rowspan="1">银河基金</td>
+        <td class="prod"><div class="name">银河基金-红葡萄多策略</div><div class="strat">高波多策略</div></td>
+        <td class="num neg metric-drawdown"><span class="neg">-9.5%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td class="num neg"><span class="neg">-4.7%</span></td>
+      </tr></tbody>
+  </table>
+  </div><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">排序：按产品名称。回撤口径：回撤区间内无分红用单位净值；存在分红时用分红增量构造的复权净值，禁止直接用加法累计净值计算比例。不适合同组比较的产品只展示绝对回撤/修复，不输出同组跑输结论。</div></details></div><div class="apx-panel" id="perf-apx-3"><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">为什么进来：修复率≥30% 的产品，观察修复节奏。排序按完整回撤从深到浅。</div></details><div class="tbl-wrap"><table class="dt repair-list"><colgroup><col class="repair-product"><col class="repair-drawdown"><col class="repair-progress"><col class="repair-status"></colgroup><thead><tr><th>产品</th><th data-sort="num" data-align="right">完整回撤</th><th>修复进度</th><th>状态</th></tr></thead><tbody><tr>
+        <td class="prod"><div class="name">海通复沥1号</div></td>
+        <td class="drawdown"><span class="neg">-8.6%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:58.8%"></i></div><span class="rval">修复 58.8% · 24 天</span></div></td>
+        <td>修复中</td>
+      </tr><tr>
+        <td class="prod"><div class="name">诚奇浦江CTA1号C</div></td>
+        <td class="drawdown"><span class="neg">-4.9%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:32.1%"></i></div><span class="rval">修复 32.1% · 52 天</span></div></td>
+        <td>修复中</td>
+      </tr><tr>
+        <td class="prod"><div class="name">华金证券鸿盈1号</div></td>
+        <td class="drawdown"><span class="neg">-4.5%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:48.9%"></i></div><span class="rval">修复 48.9% · 21 天</span></div></td>
+        <td>修复中</td>
+      </tr><tr>
+        <td class="prod"><div class="name">银河融汇26号</div></td>
+        <td class="drawdown"><span class="neg">-3.5%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:35.7%"></i></div><span class="rval">修复 35.7% · 24 天</span></div></td>
+        <td>修复中</td>
+      </tr></tbody></table></div></div><div class="apx-panel" id="perf-apx-2"><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">为什么进来：本周新增回撤或修复率&lt;30% 的产品；已进入第一屏业绩解释的不重复列。排序按完整回撤从深到浅。状态列区分&#x27;本周新增回撤/本周新增深回撤/持续未修复&#x27;。</div></details><div class="tbl-wrap"><table class="dt repair-list"><colgroup><col class="repair-product"><col class="repair-drawdown"><col class="repair-progress"><col class="repair-status"></colgroup><thead><tr><th>产品</th><th data-sort="num" data-align="right">完整回撤</th><th>修复进度</th><th>状态</th></tr></thead><tbody><tr>
+        <td class="prod"><div class="name">野村东方国际CTA旗舰1号FOF</div></td>
+        <td class="drawdown"><span class="neg">-6.2%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:16.8%"></i></div><span class="rval">修复 16.8% · 24 天</span></div></td>
+        <td>持续未修复</td>
+      </tr><tr>
+        <td class="prod"><div class="name">华夏资本腾波多资产备兑1号</div></td>
+        <td class="drawdown"><span class="neg">-4.2%</span></td>
+        <td><div class="repair"><div class="repair-bar"><i style="width:24.9%"></i></div><span class="rval">修复 24.9% · 24 天</span></div></td>
+        <td>持续未修复</td>
+      </tr><tr>
+        <td class="prod"><div class="name">海通资管可转债系列（2只）</div></td>
+        <td class="drawdown"><span class="neg">-4.0%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 3 天</span></div></td>
+        <td>本周新增回撤</td>
+      </tr><tr>
+        <td class="prod"><div class="name">景顺长城景兴量化绝对收益1号</div></td>
+        <td class="drawdown"><span class="neg">-3.2%</span></td>
+        <td><div class="repair"><div class="repair-bar new"><i style="width:3.0%"></i></div><span class="rval">修复 0.0% · 4 天</span></div></td>
+        <td>本周新增回撤</td>
+      </tr></tbody></table></div></div><div class="apx-panel" id="perf-apx-4"><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">为什么进来：B/C级严重预警或营销机会、修复时间过长、净值滞后未参与判定，这些不进入第一屏，但需要留痕。</div></details></div><div class="apx-panel" id="perf-apx-5"><p class="para">本周无触发。</p></div><div class="apx-panel" id="perf-apx-6"><p class="para">华宝证券华量致远指数增强FOF</p></div><div class="apx-panel" id="perf-apx-1"><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">本节净值数据日期：2026-07-20。按业绩基准表分三轨（v7.3.11）：权益轨（股票策略/指数增强/QDII-市场指数）用市场指数+同策略组双判定，指数跑输线 3 pp；非权益可比轨（低波多策略、稳健FOF、可转债、纯债/短债等，同&quot;产品分类&quot;值即同组）仅用同策略组；非权益不可比轨（CTA、宏观对冲、多资产、非稳健FOF、黄金、主题商品、基础设施及未分类）不输出同组跑输、只看绝对回撤/修复。个体偏弱含 MAD 路径（倍数 2.0）、绝对兜底路径（组中位&gt;0 且落后≥5 pp）和组内落后线（落后≥3 pp）。<br>为什么进来：本节保留跑输对标、持续跑输确认或进入回撤状态的产品；第一屏已抽取需管理人解释的高优先级项。排序按落后幅度从大到小。</div></details><div class="tbl-wrap"><table class="dt perf-benchmark"><colgroup><col><col><col><col><col><col><col></colgroup><thead><tr><th>产品/系列</th><th>同策略组</th><th data-sort="num" data-align="right">近1周涨跌</th><th data-sort="num" data-align="right">组中位数</th><th data-sort="num" data-align="right">落后</th><th>归因</th><th>状态</th></tr></thead><tbody><tr><td class="prod">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="">已全部合并至第一屏业绩解释</td></tr></tbody></table></div><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">三档归因分布（含已并入第一屏的产品，反映市场层面态势）：大盘拖累 7、同类普遍弱 0、个体偏弱 0（共 7）。</div></details></div></section><section id="seat" data-topic="seat"><h2>谈席位 <span class="h2-count">6 项 · 本周新满席 / 新进稀缺</span><span class="h2-tag ">新满席 4 · 新进稀缺 2</span></h2><div class="apx-pills"><span class="apx-pills-lbl">切换</span><span class="apx-pill primary active" data-panel="seat-main">本周要谈 <span class="n">6</span></span><span class="apx-pill " data-panel="seat-apx-2">持续状态 <span class="n">7</span></span><span class="apx-pill zero" data-panel="seat-apx-3">全量席位 <span class="n">0</span></span><span class="apx-pill zero" data-panel="seat-apx-1">售罄产品替代品 <span class="n">0</span></span></div><div class="apx-panel active" id="seat-main"><details class="section-why"><summary>为什么进来</summary><div class="why-body">为什么进来：本周新满席或新进稀缺会影响销售承接。新满席对管理人谈加席/上新发，新进稀缺给理财师抓最后窗口。排序按新满席优先，再按剩余席位从少到多。</div></details><div class="toolbar"><input class="search" placeholder="搜索产品..." data-target="#tbl-seat"></div><div class="tbl-wrap"><table class="dt" id="tbl-seat"><colgroup><col><col><col></colgroup><thead><tr><th>产品</th><th>状态</th><th>动作</th></tr></thead><tbody><tr><td class="prod"><div class="name">东方财富证券添安ESG债券3M1号</div></td><td class="">新满席</td><td class="">对管理人谈加席位/上新发；已识别同系列 东方财富证券添安ESG债券3M2号（可预约，剩 73/总 80），当前非可购买状态</td></tr><tr><td class="prod"><div class="name">海通资管通聚稳健1期FOF</div></td><td class="">新满席</td><td class="">对管理人谈加席位/上新发（未发现同系列产品）</td></tr><tr><td class="prod"><div class="name">申港证券睿泽月添利1号</div></td><td class="">新满席</td><td class="">对管理人谈加席位/上新发；已识别同系列 申港证券睿泽月添利3号（可预约，剩 18/总 20），当前非可购买状态</td></tr><tr><td class="prod"><div class="name">第一创业金选FOF1号</div></td><td class="">新满席</td><td class="">对管理人谈加席位/上新发（未发现同系列产品）</td></tr><tr><td class="prod"><div class="name">财达尊享182天滚动持有1号</div></td><td class="">新进稀缺，剩 1/总 72</td><td class="">告知管理人临近售罄，决定是否加席</td></tr><tr><td class="prod"><div class="name">华泰保兴基金年年丰2号</div></td><td class="">新进稀缺，剩 2/总 196</td><td class="">告知管理人临近售罄，决定是否加席</td></tr></tbody></table></div></div><div class="apx-panel" id="seat-apx-2"><div class="tbl-wrap"><table class="dt pair"><colgroup><col><col><col></colgroup><thead><tr><th>售罄品</th><th>同系列可买承接品</th><th data-sort="num" data-align="right">承接品剩余席位</th></tr></thead><tbody><tr><td class="prod"><div class="name">申港证券睿泽5号</div></td><td class="">申港证券睿泽1号</td><td class="num">剩 29/总 30</td></tr><tr><td class="prod"><div class="name">长江资管尊享8号</div></td><td class="">长江资管尊享17号</td><td class="num">剩 2/总 15（临近售罄）</td></tr><tr><td class="prod"><div class="name">海通资管沪盈3号</div></td><td class="">国泰海通君赢V50沪盈7号</td><td class="num">剩 20/总 25</td></tr><tr><td class="prod"><div class="name">财通证券资管全天候中波3号</div></td><td class="">财通证券资管长帆全周期中波6号</td><td class="num">剩 20/总 20</td></tr><tr><td class="prod"><div class="name">中泰星益5号FOF、中泰量化30FOF资管稳健8号（2只）</div></td><td class="">中泰星益10号稳健FOF</td><td class="num">剩 14/总 15（2只售罄品共用）</td></tr><tr><td class="prod"><div class="name">东证融汇多资产均衡1号、东证融汇多资产均衡5号（2只）</div></td><td class="">东证融汇多资产均衡7号</td><td class="num">剩 4/总 10（临近售罄，2只售罄品竞争 4 席）</td></tr><tr><td class="prod"><div class="name">华创证券贵和七号</div></td><td class="">华创证券贵和八号</td><td class="num">剩 10/总 26</td></tr></tbody></table></div></div><div class="apx-panel" id="seat-apx-3"><details class="section-why"><summary>为什么进来</summary><div class="why-body">为什么进来：列出已返回席位中的满席和稀缺产品，供查询和候补承接使用；不是本周新增行动清单。</div></details><details class="section-why"><summary>为什么进来</summary><div class="why-body">仅基于已返回席位的 206 只产品生成；缺失 67 只未进入本附录。</div></details><ul class="md-list"><li>满席（37只）：中信证券信用掘金2号、兴全睿想2号、申港证券睿泽月添利1号、财达证券睿达周周添利2号、长江资管尊享8号、东方财富证券安财1号、东方财富证券昇财1号、第一创业ESG整合债券2号、海通资管沪盈3号、东方财富证券安财2号、东方财富证券添安ESG债券3M1号、海通资管通聚稳健4期FOF、国泰君安君享大类资产全天候6号、申港证券睿泽5号、申港证券睿泽周享1号、国泰海通君享大类资产全周期24号、国海证券扬帆3个月101号、财通证券资管全天候中波3号、国泰君安君享大类资产全天候1号、东方财富证券安财3号、国泰君安君享大类资产全天候16号、海通资管通聚稳健5期FOF、第一创业金选FOF1号、中泰星益5号FOF、兴全云溪3号、东证融汇多资产均衡1号、华创证券贵和七号、国海证券扬帆6个月61号、兴全云溪1号、国泰君安君享大类资产全天候3号、东证融汇多资产均衡5号、国金证券金煜鑫1号FOF、华宝证券华量安瑞1号FOF、海通资管通聚稳健1期FOF、中泰量化30FOF资管稳健8号、蒙玺中证1000指数量化5号1期、广发资管双债增利1号</li><li>稀缺≤5席（24只）：华夏资本-天策2号、国泰君安君享多元稳健ALPHA7号、国泰海通君享大类资产全周期23号、海通资管沪盈5号、海通资管沪盈6号、海通资管通聚稳健2期FOF、第一创业基础设施2号、财达尊享182天滚动持有1号、野村东方国际双季利享6个月滚动、华泰保兴基金年年丰2号、山证汇通启睿107号、海通资管通聚3号FOF、长信基金-众锐5号混合、长江资管尊享17号、东方财富证券乐财8号、东方财富证券宏观对冲1号、兴证资管恒利2号、招商财富-多元挂钩-新利虹利1号、海通资管通聚2号FOF、申港证券睿泽月添利2号、财通证券资管财嘉100号、财通证券资管财嘉103号、财通证券资管财嘉108号、野村东方国际丰和17号</li></ul></div><div class="apx-panel" id="seat-apx-1"><details class="section-why"><summary>为什么进来</summary><div class="why-body">本节席位数据日期：2026-07-20；对比基线：seat_snapshot_2026-07-10.json。<br>为什么进来：本周新增满席/稀缺已在第一屏&quot;谈席位&quot;，本节只放候补对照和持续状态。<br>本节已降级：席位仅返回 206/273，缺失 67 只；缺失产品不做满席/稀缺判断，也不进入候补提醒或席位过滤。</div></details></div></section><section id="retain" data-topic="retain"><h2>留客 <span class="h2-count">5 项 · 联系客户做留存</span><span class="h2-tag ">累计缩水 0.63 亿</span></h2><div class="apx-pills"><span class="apx-pills-lbl">切换</span><span class="apx-pill primary active" data-panel="retain-main">本周待联系 <span class="n">5</span></span><span class="apx-pill " data-panel="retain-apx-1">未达门槛观察 <span class="n">4</span></span></div><div class="apx-panel active" id="retain-main"><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">统计窗口：2026-07-06 至 2026-07-20（近14天）。保有变化与确认申赎均按该窗口计算。<br>为什么进来：本节只放已经需要本周动作的留客风险——保有损失合计≥2000万、或客户净赎回≥1000万、或保有损失占期初≥15%（三条并联，任一即入选；v7.3.11 加占比通道抓 A- 边缘产品的高比例流失）。收益异动产品不靠&quot;保有缩水&quot;入选。排序按保有缩水金额从大到小。<br>理财师默认动作是根据管理人给出的说明做客户回访；动作列只写&quot;需要向管理人问什么&quot;。</div></details><div class="toolbar">
+    <input class="search" placeholder="搜索产品或策略..." data-target="#tbl-retain">
+    <span class="hint">进度条 = 缩水 / 期初 · 红=客户赎回 灰蓝=净值影响</span>
+  </div>
+  <div class="tbl-wrap">
+  <table class="dt" id="tbl-retain">
+    <colgroup><col class="retain-product"><col class="retain-loss"><col class="retain-composition"><col class="retain-action"></colgroup>
+    <thead><tr>
+      <th>产品 / 策略</th>
+      <th data-sort="num" data-align="right">保有缩水（占期初）</th>
+      <th>缩水构成</th>
+      <th>本周动作</th>
+    </tr></thead>
+    <tbody><tr class="priority">
+        <td class="prod"><div class="name">东方财富证券昇财5系列（3只）</div><div class="strat">宏观策略/固收多资产</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.22</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:33.4%"></i></span><span>占期初 16.7%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回主导·14天最大流失</div>
+          <div class="compo-bar"><i class="redeem" style="width:95.8%"></i><i class="nav" style="width:4.2%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.22</span>亿</span><span class="s">净值 <span class="neg">-94</span>万</span></div>
+        </td>
+        <td>14天最大流失 → 尽快联系核心持有人核实赎回原因与客户预期</td>
+      </tr><tr class="priority">
+        <td class="prod"><div class="name">东方财富证券乐财系列（3只）</div><div class="strat">固收+量化</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.12</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:16.8%"></i></span><span>占期初 8.4%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回主导</div>
+          <div class="compo-bar"><i class="redeem" style="width:97.5%"></i><i class="nav" style="width:2.5%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.12</span>亿</span><span class="s">净值 <span class="neg">-31</span>万</span></div>
+        </td>
+        <td>尽快联系核心持有人核实赎回原因与客户预期</td>
+      </tr><tr class="priority">
+        <td class="prod"><div class="name">国泰君安君享多元稳健ALPHA系列（2只）</div><div class="strat">低波多策略/固收多策略</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.12</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:24.4%"></i></span><span>占期初 12.2%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回主导</div>
+          <div class="compo-bar"><i class="redeem" style="width:97.9%"></i><i class="nav" style="width:2.1%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.12</span>亿</span><span class="s">净值 <span class="neg">-26</span>万</span></div>
+        </td>
+        <td>尽快联系核心持有人核实赎回原因与客户预期</td>
+      </tr><tr>
+        <td class="prod"><div class="name">联储证券月月发4号</div><div class="strat">短债策略</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.10</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:52.0%"></i></span><span>占期初 26.0%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回主导</div>
+          <div class="compo-bar"><i class="redeem" style="width:98.9%"></i><i class="nav" style="width:1.1%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.10</span>亿</span><span class="s">净值 <span class="neg">-11</span>万</span></div>
+        </td>
+        <td>尽快联系核心持有人核实赎回原因与客户预期</td>
+      </tr><tr>
+        <td class="prod"><div class="name">国金基金-新智能28号</div><div class="strat">量化对冲</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.07</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:36.4%"></i></span><span>占期初 18.2%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回+净值影响</div>
+          <div class="compo-bar"><i class="redeem" style="width:69.2%"></i><i class="nav" style="width:30.8%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.05</span>亿</span><span class="s">净值 <span class="neg">-0.02</span>亿</span></div>
+        </td>
+        <td>本周新增回撤 → 问回撤成因和修复计划，同时联系客户核实赎回原因</td>
+      </tr></tbody>
+  </table>
+  </div><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">窗口口径：2026-07-06 至 2026-07-20（近14天）。主口径：期末保有 ≈ 期初保有 + 净流入 + 净值影响。净赎回取 sales-stats.net_inflow_amount 的负数，保有变化取同窗口起止快照差，净值影响按 保有变化 - 净流入 反推。</div></details></div><div class="apx-panel" id="retain-apx-1"><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">统计窗口：2026-07-06 至 2026-07-20（近14天）。保有变化与确认申赎均按该窗口计算；保有数据日期：2026-07-20。<br>为什么进来：这些产品已经出现客户赎回、保有缩水或持续跑输，但还没达到第一屏动作门槛；第一屏留客项不重复列入。排序按保有缩水金额从大到小。<br>本节已降级：单产品同窗口保有缺失 50 只，缺失产品不进入本节明细；申赎仅作为已返回产品的辅助判断。</div></details><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">申赎记录仅命中 127/273；未命中 146 只不展示净申赎，也不反推净值影响。</div></details><div class="toolbar">
+    <input class="search" placeholder="搜索..." data-target="#tbl-apx-a">
+  </div>
+  <div class="tbl-wrap">
+  <table class="dt" id="tbl-apx-a">
+    <colgroup><col class="retain-product"><col class="retain-loss"><col class="retain-composition"><col class="retain-action"></colgroup>
+    <thead><tr>
+      <th>产品 / 策略</th>
+      <th data-sort="num" data-align="right">保有缩水（占期初）</th>
+      <th>缩水构成</th>
+      <th>本周动作</th>
+    </tr></thead>
+    <tbody><tr class="priority">
+        <td class="prod"><div class="name">东方财富证券昇财1号</div><div class="strat">固收多资产</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.11</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:16.4%"></i></span><span>占期初 8.2%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回主导</div>
+          <div class="compo-bar"><i class="redeem" style="width:78.1%"></i><i class="nav" style="width:21.9%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.09</span>亿</span><span class="s">净值 <span class="neg">-0.02</span>亿</span></div>
+        </td>
+        <td>尽快联系核心持有人核实赎回原因与客户预期</td>
+      </tr><tr class="priority">
+        <td class="prod"><div class="name">野村东方国际正和系列（2只）</div><div class="strat">固收增强/纯债策略</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.10</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:16.4%"></i></span><span>占期初 8.2%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回主导</div>
+          <div class="compo-bar"><i class="redeem" style="width:99.8%"></i><i class="nav" style="width:0.2%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.10</span>亿</span><span class="g">净值 2万</span></div>
+        </td>
+        <td>客户主动撤，比缩水紧急 → 尽快联系核心持有人核实赎回原因与客户预期</td>
+      </tr><tr class="priority">
+        <td class="prod"><div class="name">东方财富证券昇财3号</div><div class="strat">固收多资产</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.09</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:19.0%"></i></span><span>占期初 9.5%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回主导</div>
+          <div class="compo-bar"><i class="redeem" style="width:93.3%"></i><i class="nav" style="width:6.7%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.09</span>亿</span><span class="s">净值 <span class="neg">-63</span>万</span></div>
+        </td>
+        <td>尽快联系核心持有人核实赎回原因与客户预期</td>
+      </tr><tr>
+        <td class="prod"><div class="name">第一创业ESG整合债券系列（2只）</div><div class="strat">低波固收+</div></td>
+        <td class="loss"><div class="loss-top"><span class="neg">-0.07</span>亿</div><div class="loss-bot"><span class="mini-bar"><i style="width:12.2%"></i></span><span>占期初 6.1%</span></div></td>
+        <td>
+          <div class="compo-driver">净赎回主导</div>
+          <div class="compo-bar"><i class="redeem" style="width:94.7%"></i><i class="nav" style="width:5.3%"></i></div>
+          <div class="compo-legend"><span class="r">赎回 <span class="neg">-0.07</span>亿</span><span class="s">净值 <span class="neg">-38</span>万</span></div>
+        </td>
+        <td>尽快联系核心持有人核实赎回原因与客户预期</td>
+      </tr></tbody>
+  </table>
+  </div><details class="section-why"><summary>为什么进来 · 门槛与排序</summary><div class="why-body">口径同第一屏留客；保有缩水括号占比=同窗口保有缩水绝对值/期初保有；主口径按“期末保有 ≈ 期初保有 + 净流入 + 净值影响”解释。</div></details></div></section><section id="hot" data-topic="hot"><h2>爆品临界 <span class="h2-count">3 项 · 系列冲刺或守护 1 亿线</span><span class="h2-tag ">守护 3 · 冲刺 0</span></h2><div class="apx-pills"><span class="apx-pills-lbl">切换</span><span class="apx-pill primary active" data-panel="hot-main">冲刺/守护名单 <span class="n">3</span></span><span class="apx-pill zero" data-panel="hot-apx-1">营销机会（已过滤） <span class="n">0</span></span></div><div class="apx-panel active" id="hot-main"><details class="section-why"><summary>为什么进来</summary><div class="why-body">为什么进来：按系列汇总14天首尾保有均值（2026-07-06 至 2026-07-20（近14天）），0.9～1.0 亿进入冲刺管理，1.0～1.1 亿进入守线管理；冲刺要求无近期流出且无硬风险；有净赎回的&lt;1亿产品已排除、不进第一屏。</div></details><div class="tbl-wrap"><table class="dt" id="tbl-hot"><colgroup><col><col><col><col><col><col></colgroup><thead><tr><th>系列/产品</th><th>产品策略</th><th>类型</th><th data-sort="num" data-align="right">14天首尾保有均值</th><th data-sort="num" data-align="right">同窗口净流入</th><th>动作</th></tr></thead><tbody><tr><td class="prod"><div class="name">山证汇通启睿系列（6只）</div></td><td class="">固收增强</td><td class="">爆品守护</td><td class="num">1.05亿</td><td class="num neg"><span class="neg">-0.04</span>亿</td><td class="">要管理人给客户端反馈</td></tr><tr><td class="prod"><div class="name">长江资管尊享系列（7只）</div></td><td class="">固收可转债</td><td class="">爆品守护</td><td class="num">1.08亿</td><td class="num neg"><span class="neg">-49</span>万</td><td class="">要管理人给客户端反馈</td></tr><tr><td class="prod"><div class="name">中金新贝天泰系列（8只）</div></td><td class="">北交所打新</td><td class="">爆品守护</td><td class="num">1.08亿</td><td class="num neg"><span class="neg">-100</span>万</td><td class="">要管理人给客户端反馈</td></tr></tbody></table></div><details class="section-why"><summary>为什么进来</summary><div class="why-body">口径：窗口为 2026-07-06 至 2026-07-20（近14天）；14天首尾保有均值 =（窗口期初保有 + 窗口期末保有）/ 2，并非逐日均值；净流入取 (期初日, 期末日] 的 sales-stats，系列口径优先。</div></details></div><div class="apx-panel" id="hot-apx-1"><details class="section-why"><summary>为什么进来</summary><div class="why-body">为什么进来：产品创新高或连续上涨，且已通过稳健/固收+/席位/去重/收益异动风险过滤。排序按创新高优先，再按连涨次数和累计涨幅。</div></details><div class="tbl-wrap"><table class="dt"><colgroup><col><col><col><col></colgroup><thead><tr><th>产品</th><th>分类</th><th>触发</th><th data-sort="num" data-align="right">席位</th></tr></thead><tbody><tr><td class="prod">—</td><td class="num">—</td><td class="num">—</td><td class="num">无可用机会</td></tr></tbody></table></div><details class="section-why"><summary>为什么进来</summary><div class="why-body">已过滤：稳健新高 0 / 固收+涨幅不足 0 / 席位不达标 0 / 去重窗口内 0 / 收益异动风险优先 0 / 未分类产品 1。</div></details></div></section><section id="event" data-topic="event"><h2>事件提醒 <span class="h2-count">0 项 · 分红 / 投资经理变更</span><span class="h2-tag zero">本周无</span></h2><div class="apx-pills"><span class="apx-pills-lbl">切换</span><span class="apx-pill primary active zero" data-panel="event-main">本周新事件 <span class="n">0</span></span><span class="apx-pill zero" data-panel="event-apx-1">事件明细（含公告） <span class="n">0</span></span></div><div class="apx-panel active" id="event-main"><details class="section-why"><summary>为什么进来</summary><div class="why-body">为什么进来：本周新增分红或投资经理变更会影响客户沟通，即使无新增也保留空表，避免读者翻附录确认。v7.3.11 M19：识别口径为 title 关键词命中（§4.11.1/4.11.2）；本周为空即本周 announcement_data 中无 title 命中，不是漏识别。</div></details><div class="empty">本周无新增事件</div></div><div class="apx-panel" id="event-apx-1"><details class="section-why"><summary>为什么进来</summary><div class="why-body">本节公告数据日期：2026-07-20。<br>为什么进来：公告标题命中分红或投资经理变更，需要对客提示或向管理人追问；开放日由席位状态并入附录E。</div></details><div class="empty">本周无新增</div><details class="section-why"><summary>为什么进来</summary><div class="why-body">说明：公告缓存未返回 content/summary，分红已按 title 识别。</div></details></div></section><section id="anomaly" data-topic="anomaly"><h2>核异动 <span class="h2-count">0 项 · 要管理人解释涨幅来源</span><span class="h2-tag zero">本周无</span></h2><div class="apx-pills"><span class="apx-pills-lbl">切换</span><span class="apx-pill primary active zero" data-panel="anomaly-main">本周达门槛 <span class="n">0</span></span><span class="apx-pill zero" data-panel="anomaly-apx-1">未达门槛 · 待核来源 <span class="n">0</span></span></div><div class="apx-panel active" id="anomaly-main"><details class="section-why"><summary>为什么进来</summary><div class="why-body">为什么进来：近1周收益明显领先同组中位数≥3 pp，需核实是风格漂移、加杠杆、单一标的集中还是真alpha。排序按超组中位数从高到低。</div></details><div class="empty">本周无达到 3 pp 第一屏门槛的收益异动</div><details class="section-why"><summary>为什么进来</summary><div class="why-body">仅超组中位≥3 pp 且未合并至业绩解释的产品进入第一屏；其余收益异动退附录C。</div></details></div><div class="apx-panel" id="anomaly-apx-1"><details class="section-why"><summary>为什么进来</summary><div class="why-body">低频风控提示，先核超额来源再决定后续动作。<br>为什么进来：近1周收益领先同组中位数，≥3 pp 进第一屏核异动，&lt;3 pp 留在附录跟踪；已合并至业绩解释节的产品在此不重复列示。排序按超组中位数从高到低。</div></details><div class="empty">本周无收益异动</div></div></section>
+  <footer class="data-foot" id="data"><details open><summary>数据说明</summary><div class="data-body"><ul class="md-list"><li>数据日期：净值 2026-07-20 / 公告 2026-07-20 / 席位 2026-07-20 / 保有 2026-07-20 / 基准 2026-07-20。</li><li>阈值状态：留存类（单环 <span class="neg">-500</span>万赎回/<span class="neg">-1000</span>万缩水、第一屏 <span class="neg">-2000</span>万/<span class="neg">-1000</span>万/占期初≥15%）v7.3.11 保留 v7.3.5 + 新增占比通道；相对表现类（组内落后 3 pp、指数跑输 3 pp、核异动 3 pp、MAD 2.0）v7.3.6 按 10 期滚动锚点回填。仅大盘拖累线未校准（缺下跌周样本）。持续跑输确认口径为有效近30天超额&lt;<span class="neg">-5</span> pp；收益异动实行双重确认（单周超组中位≥MAD + 30天累计超组中位≥<span class="pos">+3</span> pp），本周单周达标但30天未确认按噪音处理 1 只。</li><li>降级情况：分红按 title 识别（上游 content 字段未返回，已默认口径）；单产品同窗口保有可比 223/273，缺失 50 只；申赎记录命中 127/273，未命中 146 只；席位返回 206/273，缺失 67 只；同策略组样本不足 0 组；未分类产品 14 只。</li><li>样本不足组（v7.3.11 明示披露，指某&quot;产品分类&quot;值组内产品&lt;5只无法做 MAD 判定，非&quot;未分类&quot;）：无。</li><li>未分类产品（业绩基准表无&quot;产品分类&quot;值 → 走 §4.12.1 非权益不可比轨、仅看绝对回撤，不产生同组跑输结论；与&quot;样本不足&quot;是两个概念）：财通基金玉衡定增28号、长江资管乐享季季盈2号、国泰海通君享大类资产全周期23号、国泰海通君享大类资产全周期24号、东证融汇汇选红利1号、财臻1号、东方财富证券富聚红利增强1号FOF、华宝证券华享添利双周盈1号、华宝证券华享添利周周盈1号、华金证券鸿盈1号、中泰碧月1号、国恩价值传承、均成CTA增强5号、方正证券小巨人精选1号。</li><li>净值影响残差提示（v7.3.11）：净值影响 = 同窗口保有变化 - net_flow，仍可能受日切、预约/确认时点影响；net_flow 缺失时不给&quot;净值影响主导&quot;结论。</li><li>30天超额口径提示：有效同组比较的组中位数受样本完整度影响，部分组仅部分产品有可算30天收益，中位数可能偏高、放大个别超额值；不适合同组比较的产品不输出同组跑输结论。</li><li>覆盖明细：A级 182/203（89.7%），B/C级 70/70（100.0%）。</li></ul><details class="subblock"><summary>二、本周变化（vs 上周）</summary><div class="listbox"><details class="section-why"><summary>为什么进来</summary><div class="why-body">基线：上周决策层快照 decision_snapshot_2026-07-10.json（2026-07-10）。</div></details><ul class="md-list"><li>留客：本期切换为近14天实际起止快照口径，与上期不可比，不计新增/解除/恶化。</li><li>业绩解释：新增 9 项：东方财富证券中证A500精选2号FOF、利位星熠1号、华夏资本-意享指数增强FOF1号、华泰保兴基金年年丰2号、国金基金-新智能28号、招商财富-多元挂钩-新利虹利1号…；恶化 14 项：万家基金新质申跃1号FOF（回撤加深 <span class="neg">-8.0%</span>→<span class="neg">-12.4%</span>）；东方财富证券双享FOF（回撤加深 <span class="neg">-11.8%</span>→<span class="neg">-16.5%</span>）；东证融汇汇选系列（4只）（回撤加深 <span class="neg">-8.2%</span>→<span class="neg">-14.3%</span>）；兴全睿众系列（4只）（回撤加深 <span class="neg">-10.3%</span>→<span class="neg">-18.1%</span>）…。</li><li>核异动：解除 1 项：蒙玺中证1000指数量化5号1期。</li><li>爆品临界：新增 3 项：山证汇通启睿系列（6只）（爆品守护）、长江资管尊享系列（7只）（爆品守护）、中金新贝天泰系列（8只）（爆品守护）；解除 4 项：海通资管可转债系列（2只）、申港证券梓金系列（6只）、国泰君安君享多元稳健ALPHA系列（2只）、海通资管通聚系列（7只）。</li></ul><details class="section-why"><summary>为什么进来</summary><div class="why-body">判定口径（v7.3.11 M11 澄清）：&quot;解除&quot; = 本周不在第一屏在册（可能真无问题、也可能降级到附录 A/B 继续跟踪；请交叉查附录 A）；&quot;新增&quot; = 本周在第一屏在册且上周不在；&quot;恶化&quot; = 同一项已在册且量级明显加深——留客降幅≥20%、回撤加深≥2 pp、30天跑输扩大≥2 pp、核异动超组中位扩大≥2 pp，避免小抖动灌入。</div></details></div></details></div></details></footer>
+</main>
+<button id="backtotop" title="回到顶部" aria-label="回到顶部">↑</button>
+<script>
+// ---------- Theme ----------
+(function(){
+  const btn = document.getElementById('themeBtn');
+  const applyTheme = (theme) => {
+    const dark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', dark);
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+  };
+  const savedTheme = localStorage.getItem('wr-theme');
+  if (savedTheme) applyTheme(savedTheme);
+  btn.addEventListener('click', () => {
+    const cur = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('wr-theme', next);
+  });
+})();
+
+// ---------- Table sort ----------
+function parseNum(txt) {
+  if (!txt || !txt.trim() || txt.trim() === '—' || txt.trim() === '-') return NaN;
+  const m = txt.match(/-?\+?\d+(\.\d+)?/);
+  if (!m) return NaN;
+  let v = parseFloat(m[0]);
+  if (txt.includes('亿')) v *= 10000;
+  return v;
+}
+document.querySelectorAll('table.dt:not(.grouped-sort)').forEach(tbl => {
+  const ths = tbl.querySelectorAll('thead th');
+  ths.forEach((th, idx) => {
+    th.addEventListener('click', () => {
+      const asc = !th.classList.contains('sort-asc');
+      ths.forEach(t => t.classList.remove('sort-asc','sort-desc'));
+      th.classList.add(asc ? 'sort-asc' : 'sort-desc');
+      const numeric = th.dataset.sort === 'num';
+      const rows = Array.from(tbl.querySelectorAll('tbody tr'));
+      rows.sort((a,b) => {
+        const ta = a.children[idx].innerText.trim();
+        const tb = b.children[idx].innerText.trim();
+        if (numeric) {
+          const na = parseNum(ta), nb = parseNum(tb);
+          if (isNaN(na) && isNaN(nb)) return 0;
+          if (isNaN(na)) return 1;
+          if (isNaN(nb)) return -1;
+          return asc ? na - nb : nb - na;
+        }
+        return asc ? ta.localeCompare(tb, 'zh-Hans-CN') : tb.localeCompare(ta, 'zh-Hans-CN');
+      });
+      const tbody = tbl.querySelector('tbody');
+      rows.forEach(r => tbody.appendChild(r));
+    });
+  });
+});
+
+// ---------- Search filter ----------
+document.querySelectorAll('input.search').forEach(inp => {
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim().toLowerCase();
+    const tbl = document.querySelector(inp.dataset.target);
+    if (!tbl) return;
+    tbl.querySelectorAll('tbody tr').forEach(tr => {
+      tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+});
+
+// ---------- Reset section pills to primary view ----------
+function resetSectionPills() {
+  document.querySelectorAll('section').forEach(section => {
+    const pills = section.querySelectorAll('.apx-pill');
+    const panels = section.querySelectorAll('.apx-panel');
+    if (!pills.length) return;
+    pills.forEach(p => p.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    const primary = section.querySelector('.apx-pill.primary');
+    if (primary) {
+      primary.classList.add('active');
+      const panel = section.querySelector('#' + primary.dataset.panel);
+      if (panel) panel.classList.add('active');
+    }
+  });
+}
+
+// ---------- Topic filter (chip -> show only matching section) ----------
+(function(){
+  const chips = document.querySelectorAll('.chip[data-filter]');
+  const sections = document.querySelectorAll('section[data-topic]');
+  function apply(topic) {
+    chips.forEach(c => c.classList.toggle('active', c.dataset.filter === topic));
+    if (topic === 'all') {
+      sections.forEach(s => s.classList.remove('hidden'));
+    } else {
+      sections.forEach(s => s.classList.toggle('hidden', s.dataset.topic !== topic));
+    }
+    resetSectionPills(); // 每次切换主题都回到主视图
+    history.replaceState(null, '', topic === 'all' ? '#' : `#filter=${topic}`);
+  }
+  chips.forEach(c => c.addEventListener('click', e => {
+    e.preventDefault();
+    apply(c.dataset.filter);
+    // Scroll to the matching section top (or main top for 'all')
+    if (c.dataset.filter === 'all') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const t = document.querySelector('#' + c.dataset.filter);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }));
+  const m = location.hash.match(/#filter=(\w+)/);
+  if (m && document.querySelector(`.chip[data-filter="${m[1]}"]`)) apply(m[1]);
+})();
+
+// ---------- Section pill switcher (必选一个) ----------
+(function(){
+  document.querySelectorAll('section').forEach(section => {
+    const pills = section.querySelectorAll('.apx-pill');
+    if (!pills.length) return;
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        if (pill.classList.contains('active')) return; // 已激活不响应
+        pills.forEach(p => p.classList.remove('active'));
+        section.querySelectorAll('.apx-panel').forEach(pan => pan.classList.remove('active'));
+        pill.classList.add('active');
+        const panel = section.querySelector('#' + pill.dataset.panel);
+        if (panel) panel.classList.add('active');
+      });
+    });
+  });
+})();
+
+// ---------- Back to top ----------
+(function(){
+  const btn = document.getElementById('backtotop');
+  const toggle = () => btn.classList.toggle('show', window.scrollY > 300);
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+
+
+(function(){
+  const nav = document.querySelector('.nav-sticky');
+  const navShell = document.querySelector('.nav-shell');
+  const navRow = document.querySelector('.filter-row');
+  const sections = Array.from(document.querySelectorAll('section[data-topic]'));
+  const chips = Array.from(document.querySelectorAll('.chip[data-filter]'));
+  let navTop = 0;
+
+  function syncNavHeight() {
+    if (!nav) return;
+    nav.classList.remove('is-pinned');
+    const height = Math.ceil(nav.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--nav-h', height + 'px');
+    if (navShell) {
+      navShell.style.minHeight = height + 'px';
+      navTop = navShell.getBoundingClientRect().top + window.scrollY;
+    }
+    markNav();
+  }
+
+  function centerActive(container) {
+    if (!container) return;
+    const active = container.querySelector('.active');
+    if (!active) return;
+    const left = active.offsetLeft - (container.clientWidth - active.offsetWidth) / 2;
+    container.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }
+
+  function markNav() {
+    if (!nav) return;
+    nav.classList.toggle('is-pinned', window.scrollY >= navTop);
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      window.setTimeout(() => centerActive(navRow), 60);
+    });
+  });
+
+  document.querySelectorAll('.apx-pills').forEach(row => {
+    row.addEventListener('click', event => {
+      if (event.target.closest('.apx-pill')) window.setTimeout(() => centerActive(row), 40);
+    });
+  });
+
+  document.querySelectorAll('input.search').forEach(input => {
+    const toolbar = input.closest('.toolbar');
+    if (!toolbar || toolbar.querySelector('.search-status')) return;
+    const status = document.createElement('span');
+    status.className = 'search-status';
+    toolbar.appendChild(status);
+    function updateStatus() {
+      const table = document.querySelector(input.dataset.target);
+      if (!table) return;
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
+      const visible = rows.filter(row => row.style.display !== 'none').length;
+      status.textContent = input.value.trim() ? visible + '/' + rows.length : '';
+    }
+    input.addEventListener('input', () => window.setTimeout(updateStatus, 0));
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        input.value = '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  });
+
+  document.querySelectorAll('table.dt th[data-sort]').forEach(th => {
+    th.setAttribute('title', '点击排序');
+  });
+
+  // 业绩解释表按管理人分组排序，重建 rowspan，避免普通逐行排序造成管理人错位。
+  document.querySelectorAll('table.dt.grouped-sort').forEach(table => {
+    const headers = Array.from(table.querySelectorAll('thead th[data-group-sort]'));
+    const tbody = table.querySelector('tbody');
+    if (!tbody) return;
+
+    function numberValue(text) {
+      const match = String(text || '').match(/-?\d+(?:\.\d+)?/);
+      return match ? Number(match[0]) : Number.NaN;
+    }
+
+    function compareValues(left, right, numeric, ascending) {
+      if (numeric) {
+        const a = numberValue(left);
+        const b = numberValue(right);
+        if (Number.isNaN(a) && Number.isNaN(b)) return 0;
+        if (Number.isNaN(a)) return 1;
+        if (Number.isNaN(b)) return -1;
+        return ascending ? a - b : b - a;
+      }
+      const result = String(left).localeCompare(String(right), 'zh-Hans-CN');
+      return ascending ? result : -result;
+    }
+
+    headers.forEach((header, columnIndex) => {
+      header.addEventListener('click', () => {
+        const ascending = !header.classList.contains('sort-asc');
+        headers.forEach(item => item.classList.remove('sort-asc', 'sort-desc'));
+        header.classList.add(ascending ? 'sort-asc' : 'sort-desc');
+        const numeric = header.dataset.groupSort === 'num';
+
+        const groups = [];
+        let currentGroup = null;
+        Array.from(tbody.rows).forEach(row => {
+          const managerCell = row.querySelector(':scope > td.perf-manager');
+          if (managerCell) {
+            currentGroup = {
+              manager: managerCell.innerText.trim(),
+              cell: managerCell,
+              rows: [],
+            };
+            groups.push(currentGroup);
+          }
+          if (currentGroup) currentGroup.rows.push(row);
+        });
+
+        groups.forEach(group => group.cell.remove());
+        const rowValue = row => row.children[columnIndex - 1]?.innerText.trim() || '';
+        if (columnIndex > 0) {
+          groups.forEach(group => {
+            group.rows.sort((a, b) => compareValues(rowValue(a), rowValue(b), numeric, ascending));
+          });
+          groups.sort((a, b) => compareValues(
+            rowValue(a.rows[0]), rowValue(b.rows[0]), numeric, ascending
+          ));
+        } else {
+          groups.sort((a, b) => compareValues(a.manager, b.manager, false, ascending));
+        }
+
+        groups.forEach(group => {
+          group.cell.rowSpan = group.rows.length;
+          group.rows[0].insertBefore(group.cell, group.rows[0].firstChild);
+          group.rows.forEach(row => tbody.appendChild(row));
+        });
+      });
+    });
+  });
+
+  function syncActiveByScroll() {
+    if (location.hash.startsWith('#filter=') || !sections.length) return;
+    const pivot = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 56) + 24;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= pivot) current = section;
+    }
+    chips.forEach(chip => chip.classList.toggle('active', chip.dataset.filter === current.dataset.topic || (chip.dataset.filter === 'all' && window.scrollY < 80)));
+    centerActive(navRow);
+  }
+
+  window.addEventListener('resize', () => { syncNavHeight(); centerActive(navRow); }, { passive: true });
+  window.addEventListener('scroll', () => { markNav(); syncActiveByScroll(); }, { passive: true });
+  syncNavHeight();
+  markNav();
+  centerActive(navRow);
+})();
+
+</script>
+</body>
+</html>
